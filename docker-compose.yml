@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # 开发环境服务
+  # ============================================
+  app-dev:
+    build:
+      context: .
+      target: development
+    container_name: vue3-vant4-mobile-dev
+    ports:
+      - '9999:9999'
+    volumes:
+      # 挂载源代码，实现热更新
+      - .:/app
+      # 使用匿名卷保留 node_modules，避免被宿主机覆盖
+      - /app/node_modules
+      # 挂载 pnpm 存储
+      - pnpm-store:/root/.local/share/pnpm/store
+    environment:
+      - NODE_ENV=development
+      - VITE_USE_MOCK=true
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    # 开发模式使用 host 网络模式可以更好地支持 HMR
+    # 如果需要跨容器访问，请注释掉下面这行
+    # network_mode: host
+    stdin_open: true
+    tty: true
+    profiles:
+      - dev
+
+  # ============================================
+  # 生产环境服务 (Nginx)
+  # ============================================
+  app-prod:
+    build:
+      context: .
+      target: production
+    container_name: vue3-vant4-mobile-prod
+    ports:
+      - '80:80'
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    profiles:
+      - prod
+
+  # ============================================
+  # 生产环境服务 (带 Mock)
+  # 适用于需要 Mock 数据的演示环境
+  # ============================================
+  app-prod-mock:
+    build:
+      context: .
+      target: production-with-mock
+    container_name: vue3-vant4-mobile-prod-mock
+    ports:
+      - '4173:4173'
+    environment:
+      - NODE_ENV=production
+      - VITE_USE_MOCK=true
+      - VITE_GLOB_PROD_MOCK=true
+    restart: unless-stopped
+    profiles:
+      - prod-mock
+
+volumes:
+  pnpm-store:
