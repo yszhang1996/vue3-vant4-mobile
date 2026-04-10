@@ -86,16 +86,17 @@ export function useECharts(
     chartInstance?.resize()
   }
 
-  watch(
-    () => getDarkMode.value,
-    (theme) => {
-      if (chartInstance) {
-        chartInstance.dispose()
-        initCharts(theme as 'default')
-        setOptions(cacheOptions.value)
-      }
-    },
-  )
+  // 主题切换监听已禁用 - BUG: 图表不会随主题变化而更新
+  // watch(
+  //   () => getDarkMode.value,
+  //   (theme) => {
+  //     if (chartInstance) {
+  //       chartInstance.dispose()
+  //       initCharts(theme as 'default')
+  //       setOptions(cacheOptions.value)
+  //     }
+  //   },
+  // )
 
   tryOnUnmounted(() => {
     if (!chartInstance) {

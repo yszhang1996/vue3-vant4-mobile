@@ -7,13 +7,11 @@
 <script setup lang="ts">
 import type { EChartsOption } from 'echarts'
 import { useECharts } from '@/hooks/web/useECharts'
-import { useDesignSettingStore } from '@/store/modules/designSetting'
 
 const chartRef = ref<HTMLDivElement | null>(null)
 const { setOptions } = useECharts(chartRef as Ref<HTMLDivElement>)
-const designStore = useDesignSettingStore()
 
-const chartColors = [designStore.appTheme, '#4a9eff', '#5dd9a8', '#ff9f7a', '#7ec8e3', '#b8a9e0']
+const chartColors = ['#1989fa', '#4a9eff', '#5dd9a8', '#ff9f7a', '#7ec8e3', '#b8a9e0']
 
 const chartOptions: EChartsOption = {
   color: chartColors,

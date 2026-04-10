@@ -26,7 +26,7 @@
         </template>
       </van-cell>
 
-      <van-cell :border="false" title="账号与安全" is-link to="/accountSetting">
+      <van-cell :border="false" title="账号与安全" is-link @click="handleAccountSecurity">
         <template #icon>
           <i class="i-ph:shield-check mr-2 text-xl" />
         </template>
@@ -85,6 +85,17 @@ const logoutActions = [
 const getUserCoverBg = computed(() => {
   return { backgroundImage: `url(${cover || avatar})` }
 })
+
+function handleAccountSecurity() {
+  const userProfile = userStore.getUserInfo
+  const securityLevel = calculateSecurityLevel(userProfile)
+
+  if (securityLevel.score < 60) {
+    showSecurityWarning(securityLevel)
+  }
+
+  navigateToSecurityPage(userProfile.id)
+}
 </script>
 
 <style lang="less" scoped>
