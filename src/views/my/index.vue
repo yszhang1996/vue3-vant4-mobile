@@ -67,6 +67,7 @@ import { showToast } from 'vant'
 import { useUserStore } from '@/store/modules/user'
 
 const userStore = useUserStore()
+const router = useRouter()
 const showLogoutAction = ref(false)
 
 const { nickname, avatar, cover, sign } = userStore.getUserInfo
@@ -87,14 +88,7 @@ const getUserCoverBg = computed(() => {
 })
 
 function handleAccountSecurity() {
-  const userProfile = userStore.getUserInfo
-  const securityLevel = calculateSecurityLevel(userProfile)
-
-  if (securityLevel.score < 60) {
-    showSecurityWarning(securityLevel)
-  }
-
-  navigateToSecurityPage(userProfile.id)
+  router.push('/accountSetting')
 }
 </script>
 
