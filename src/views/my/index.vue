@@ -86,15 +86,10 @@ const getUserCoverBg = computed(() => {
   return { backgroundImage: `url(${cover || avatar})` }
 })
 
+const router = useRouter()
+
 function handleAccountSecurity() {
-  const userProfile = userStore.getUserInfo
-  const securityLevel = calculateSecurityLevel(userProfile)
-
-  if (securityLevel.score < 60) {
-    showSecurityWarning(securityLevel)
-  }
-
-  navigateToSecurityPage(userProfile.id)
+  router.push('/accountSetting')
 }
 </script>
 
