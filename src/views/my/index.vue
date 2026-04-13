@@ -64,8 +64,10 @@
 
 <script lang="ts" setup>
 import { showToast } from 'vant'
+import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/modules/user'
 
+const router = useRouter()
 const userStore = useUserStore()
 const showLogoutAction = ref(false)
 
@@ -87,14 +89,7 @@ const getUserCoverBg = computed(() => {
 })
 
 function handleAccountSecurity() {
-  const userProfile = userStore.getUserInfo
-  const securityLevel = calculateSecurityLevel(userProfile)
-
-  if (securityLevel.score < 60) {
-    showSecurityWarning(securityLevel)
-  }
-
-  navigateToSecurityPage(userProfile.id)
+  router.push('/accountSetting')
 }
 </script>
 
